@@ -1,6 +1,6 @@
 # Agent-readiness layer
 
-Goal: the site appears in AI answers (ChatGPT, Perplexity, Google AI) and accepts leads from agents. Implement all parts; each is cheap.
+Goal: agents and AI services other than Google read the site and send leads. Google Search and its AI features ignore llms.txt and Markdown versions; visibility there is ordinary SEO (`seo`). The value of parts 1-3 and 7 for other services is unproven: keep them because they are cheap, and measure agent traffic in the logs.
 
 ## 1. Single source: `site-content.ts`
 
@@ -23,7 +23,8 @@ An agent sends `Accept: text/markdown`; answer with markdown instead of HTML.
 
 `MetadataRoute.Robots` cannot emit Content-Signal: serve raw text from `app/robots.txt/route.ts` (no `robots.ts`).
 - `Content-Signal: search=yes, ai-input=yes, ai-train=no` in every User-Agent group. Robots rules control access; Content-Signal states use preferences.
-- Explicit `Allow` groups for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot. A bot with its own group reads only that group: repeat every rule in it.
+- Explicit `Allow` groups for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Applebot-Extended, CCBot. A bot with its own group reads only that group: repeat every rule in it.
+- Google does not read Content-Signal. `Google-Extended` decides Google model training and grounding in other Google AI products, not Search: `Disallow: /` if the site refuses training, otherwise `Allow` (`seo`, AI features).
 - `Allow: /api/mcp` and `Disallow: /api/` (form endpoints answer GET with 405; save crawl budget).
 - `Sitemap: https://DOMAIN/sitemap.xml`. No `Host` or `Crawl-delay`.
 

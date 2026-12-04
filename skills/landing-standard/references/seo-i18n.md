@@ -5,18 +5,14 @@ Rules (titles and meta, canonicals, hreflang, sitemap, OG image format, structur
 ## Metadata (`generateMetadata` in `app/[locale]/layout.tsx`)
 
 - Title and description for every locale, within `seo` limits.
-- `metadataBase`; `alternates.canonical` per locale; `alternates.languages` with `x-default`.
+- `metadataBase`; `alternates.canonical` per locale; `alternates.languages` per `seo` (i18n).
 - `icons`: favicon plus `apple` (otherwise iOS uses a blurry screenshot for Add to Home Screen). PWA icons 192/512 via `manifest.ts`.
 - Open Graph per locale: `type: "website"`, url, siteName, title, description, locale, image. Twitter: `summary_large_image`.
-- `robots`: index, follow; googleBot `max-image-preview: large`, `max-snippet: -1`.
+- `robots` and `googleBot` values: `seo` (build, AI features).
 
 ## JSON-LD
 
-Write schema for AI answers (AI Overviews, Gemini, GPT, Perplexity read the facts), not for rich snippets.
-- One `@graph` on the locale page: `LocalBusiness` or the subtype that fits, `WebSite`, `Offer`/`AggregateOffer`, `PostalAddress`/`GeoCoordinates`; cross-link with `@id`; `inLanguage` per locale.
-- `FAQPage`: Google dropped its rich results (May 2026) but still parses it; add it for AI understanding.
-- Render inline `<script type="application/ld+json">` from a server component.
-- Validate at https://search.google.com/test/rich-results.
+Types and rules: `seo` (structured data, topics). Mechanics: one `@graph` per locale page, nodes linked by `@id`, `inLanguage` per locale, inline `<script type="application/ld+json">` from a server component.
 
 ## Consent Mode v2 + banner (mandatory)
 
@@ -31,6 +27,8 @@ GA4 without consent sets `_ga` and sends the IP: a breach of local privacy law (
 One entry per locale with a shared `alternates.languages` block including `x-default`; `lastModified` per `seo`.
 
 ## next-intl (`localePrefix: "as-needed"`)
+
+Language detection, alternates and the switcher: `seo` (i18n).
 
 - Anchors: never prefix the default locale in hash links. `/en#section` redirects to `/` and drops the hash ("menu does not work"). Use `""` as the base for the default locale.
 - Layout: call `setRequestLocale(locale)` (otherwise the route turns dynamic and SSG breaks); `generateStaticParams` over locales; unknown locale → `notFound()`.

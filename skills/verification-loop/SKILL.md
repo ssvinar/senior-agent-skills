@@ -5,6 +5,8 @@ description: "Pre-PR verification - build, typecheck, lint, tests, code-health a
 
 # verification-loop
 
+Code edits, commits, pull requests and deploys happen only when the user says so; a plan, a finding or an earlier approval is not that command.
+
 Run the phases in order. Prefer the repo's own scripts (`package.json`, Makefile, CI config) over ad-hoc commands. Read live state (files, git, command output), not memory. If asked only to check, do not edit.
 
 ## Phases

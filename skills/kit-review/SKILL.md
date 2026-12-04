@@ -19,7 +19,7 @@ Kit rules: one function, one owner (`OWNERS.md`); every rule has a source (`SOUR
 ## Monthly review
 
 1. `node scripts/check.mjs` passes.
-2. For each `SOURCES.md` row: compare the current state with `verified` (latest version and date, docs "last updated", deprecations). On a change, read it and update the affected skill. Set `verified` only for rows actually checked.
+2. For each `SOURCES.md` row: compare the current state with `verified` (latest version and date, docs "last updated", deprecations). On a change, read it and update the affected skill. Set `verified` only for rows actually checked. `g-updates`: read every entry newer than its `verified` and update the rules citing the affected `g-*` ids, and `seo` topics, in the same PR; `g-ranking-updates`: list ranking updates since `verified` in the PR description.
 3. Every tool a skill tells users to run: released within 6 months, not deprecated or archived. Record weekly npm downloads for it and its main alternatives. Report; do not switch tools in the review PR.
 4. Each function has one owner; canonical values only in their owner; no two descriptions trigger on the same request.
 5. Context cost: lines always loaded, loaded by `paths`, on demand; total description length.
