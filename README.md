@@ -9,7 +9,7 @@ The skills follow the open [Agent Skills](https://agentskills.io) format, so the
 Coding rules for AI agents pile up. The same rule ends up in three files with three different numbers, and nobody remembers where it came from. This kit keeps them in order:
 
 - **One rule, one owner.** [OWNERS.md](OWNERS.md) says which skill owns each topic. Other files can point to it, but never repeat it.
-- **Sources you can check.** [SOURCES.md](SOURCES.md) links 118 sources. Rules without an outside source yet are listed openly under "Not yet sourced", along with what was measured.
+- **Sources you can check.** [SOURCES.md](SOURCES.md) links 203 sources. Rules without an outside source yet are listed openly under "Not yet sourced", along with what was measured.
 - **Enforced by a script.** `scripts/check.mjs` fails when a size limit, coverage threshold or Core Web Vitals target is restated outside its owner.
 
 Used daily on production projects.

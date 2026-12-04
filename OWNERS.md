@@ -14,7 +14,7 @@ One function, one owner. Every other file may name the owner ("see `lean-code`")
 | Testing process (test first) and the coverage threshold | skill `tdd-workflow` | locators and assertions (`react-testing`) |
 | React component tests: Testing Library, Vitest/Jest, MSW, axe, locators and assertions | skill `react-testing` | coverage numbers (`tdd-workflow`), browser checks (`browser-qa`) |
 | Browser checks of a UI: visual, interaction, breakpoints | skill `browser-qa` | launch readiness (`production-audit`) |
-| Verification before a PR: build, typecheck, lint, tests, code audit, diff review | skill `verification-loop` | |
+| Permission to act (code edits, commits, PRs, deploys only on the user's command) and verification before a PR: build, typecheck, lint, tests, code audit, diff review | skill `verification-loop` | |
 | Production readiness of a shipped app | skill `production-audit` | browser checks (`browser-qa`) |
 | UI design: direction, typography, palette, CSS tokens and class names, motion design, interaction states, polish | skill `make-interfaces-feel-better` | animation performance (`react-performance`), accessibility (`accessibility`) |
 | Accessibility: WCAG 2.2 AA, semantic HTML, ARIA | skill `accessibility` | |

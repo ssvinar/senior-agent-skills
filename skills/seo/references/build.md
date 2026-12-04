@@ -25,7 +25,7 @@ Next.js: `notFound()` for an unknown slug or empty filter set; `lastmod` and `da
 ## Titles, descriptions, dates
 
 - A unique title per page that says what the page is about, in the page's language and script; brand short at the end; no repeated boilerplate; a year only when the content is updated with it [src: g-title-link].
-- Width: title up to 600 px (Arial 20), description up to 920 px (Arial 14), checked in code: a unit test on the generator and the same check in every publishing path, including content APIs [practice].
+- Width: title up to 600 px (Arial 20), description up to 920 px (Arial 14), checked in code: a unit test on the generator and the same check in every publishing path, including content APIs. Google cuts both to the device width; pixels are its character guidance made exact, since Cyrillic, Thai and other scripts run wider than Latin [src: g-title-link, g-snippet].
 - A unique description per page; database pages build it from the page's own data in natural sentences, not keyword lists [src: g-snippet].
 - "Read more" deep links need the text visible on load, not behind an expander [src: g-snippet].
 - Articles show a labelled date ("Published", "Updated") equal to `datePublished` and `dateModified`; change `dateModified` only on a significant edit; few other dates on the page [src: g-publication-dates].
