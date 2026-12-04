@@ -61,7 +61,90 @@ Basis for every rule. The monthly review (`kit-review`) checks each row; `verifi
 | zod | https://zod.dev | API changes | typescript-style, security | - |
 | testing-library | https://testing-library.com/docs/ | API | react-testing | - |
 | playwright | https://playwright.dev/docs/intro | releases | browser-qa | - |
-| google-search | https://developers.google.com/search/docs | guidance | seo | - |
+| g-updates | https://developers.google.com/search/updates | entries newer than `verified`: update the rules citing the changed doc ids | seo (freshness) | 2026-12-04 |
+| g-ranking-updates | https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history | core and spam updates: dates, completion | seo (monitoring) | - |
+| g-essentials | https://developers.google.com/search/docs/essentials | technical requirements, key practices | seo (build, audit) | 2026-12-04 |
+| g-spam | https://developers.google.com/search/docs/essentials/spam-policies | policies, new policies | seo (build, audit) | 2026-12-04 |
+| g-how-search-works | https://developers.google.com/search/docs/fundamentals/how-search-works | crawl, index, serve stages | seo (audit) | 2026-12-04 |
+| g-helpful-content | https://developers.google.com/search/docs/fundamentals/creating-helpful-content | self-assessment, Who/How/Why | seo (build) | 2026-12-04 |
+| g-starter-guide | https://developers.google.com/search/docs/fundamentals/seo-starter-guide | what does not matter (meta keywords, headings, length) | seo (build) | 2026-12-04 |
+| g-third-party-seo | https://developers.google.com/search/docs/fundamentals/third-party-seo | third-party tools see no Google data | seo (audit) | 2026-12-04 |
+| g-ai-optimization | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide | AI features use the normal index; llms.txt, chunking, special markup not used | seo, landing-standard (agent layer) | 2026-12-04 |
+| g-gen-ai-controls | https://developers.google.com/search/docs/fundamentals/gen-ai-controls | Search Console AI control, Google-Extended, snippet controls, `__usage_ai-training` | seo, landing-standard (robots) | 2026-12-04 |
+| g-gen-ai-content | https://developers.google.com/search/docs/fundamentals/using-gen-ai-content | human review, disclosure, IPTC for AI images | seo (build) | 2026-12-04 |
+| g-url-structure | https://developers.google.com/search/docs/crawling-indexing/url-structure | words, hyphens, parameters, case | seo (build) | 2026-12-04 |
+| g-links-crawlable | https://developers.google.com/search/docs/crawling-indexing/links-crawlable | `<a href>`, anchor text | seo (build) | 2026-12-04 |
+| g-sitemaps | https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap | `lastmod`, ignored fields, limits | seo (build) | 2026-12-04 |
+| g-image-sitemaps | https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps | tags | seo (build) | 2026-12-04 |
+| g-news-sitemap | https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap | two-day window | seo (topics) | 2026-12-04 |
+| g-googlebot | https://developers.google.com/search/docs/crawling-indexing/googlebot | smartphone crawler, 2 MB HTML limit | seo (audit) | 2026-12-04 |
+| g-verify-googlebot | https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests | reverse DNS, IP ranges | seo (audit) | 2026-12-04 |
+| g-robots | https://developers.google.com/search/docs/crawling-indexing/robots/intro | robots.txt controls crawling, not indexing | seo (build) | 2026-12-04 |
+| g-robots-spec | https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec | group matching, 4xx/5xx handling, cache, size | seo (build) | 2026-12-04 |
+| g-http-status | https://developers.google.com/crawling/docs/troubleshooting/http-status-codes | redirect hops, soft 404, 5xx and 429 | seo (build) | 2026-12-04 |
+| g-faceted | https://developers.google.com/crawling/docs/faceted-navigation | filters, empty combinations | seo (build) | 2026-12-04 |
+| g-canonical | https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls | signals and their strength | seo (build, dedup) | 2026-12-04 |
+| g-canonicalization | https://developers.google.com/search/docs/crawling-indexing/canonicalization | clusters, translated pages | seo (dedup) | 2026-12-04 |
+| g-valid-metadata | https://developers.google.com/search/docs/crawling-indexing/valid-page-metadata | elements allowed in `<head>` | seo (build) | 2026-12-04 |
+| g-mobile-first | https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing | same content on mobile, user-triggered loading | seo (build) | 2026-12-04 |
+| g-javascript-seo | https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics | rendering queue, noindex in source HTML, blocked resources | seo (build) | 2026-12-04 |
+| g-lazy-loading | https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading | viewport loading, pagination | seo (build) | 2026-12-04 |
+| g-robots-meta | https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag | `max-snippet`, `max-image-preview`, `data-nosnippet` | seo (build) | 2026-12-04 |
+| g-block-indexing | https://developers.google.com/search/docs/crawling-indexing/block-indexing | noindex needs crawling | seo (build) | 2026-12-04 |
+| g-qualify-links | https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links | `sponsored`, `ugc`, `nofollow` | seo (build) | 2026-12-04 |
+| g-redirects | https://developers.google.com/search/docs/crawling-indexing/301-redirects | permanent vs temporary | seo (build) | 2026-12-04 |
+| g-site-move-same-urls | https://developers.google.com/search/docs/crawling-indexing/site-move-no-url-changes | hosting change steps | seo (site move) | 2026-12-04 |
+| g-site-move-new-urls | https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes | redirect map, chains, duration | seo (site move) | 2026-12-04 |
+| g-ranking-systems | https://developers.google.com/search/docs/ranking/ranking-systems-guide | deduplication, site diversity, freshness, reviews | seo (build, dedup) | 2026-12-04 |
+| g-core-updates | https://developers.google.com/search/docs/ranking/core-updates | what to do after an update | seo (monitoring) | 2026-12-04 |
+| g-reviews-system | https://developers.google.com/search/docs/ranking/reviews-system | first-hand evidence | seo (topics) | 2026-12-04 |
+| g-business-details | https://developers.google.com/search/docs/appearance/establish-business-details | Business Profile, Merchant Center | seo (topics) | 2026-12-04 |
+| g-title-link | https://developers.google.com/search/docs/appearance/title-link | sources, rewrites, boilerplate, language | seo (build) | 2026-12-04 |
+| g-snippet | https://developers.google.com/search/docs/appearance/snippet | description, read-more deep links | seo (build) | 2026-12-04 |
+| g-publication-dates | https://developers.google.com/search/docs/appearance/publication-dates | visible date matching structured data | seo (build) | 2026-12-04 |
+| g-favicon | https://developers.google.com/search/docs/appearance/favicon-in-search | size, URL | seo (build) | 2026-12-04 |
+| g-discover | https://developers.google.com/search/docs/appearance/google-discover | image width, `max-image-preview:large` | seo (build, topics) | 2026-12-04 |
+| g-images | https://developers.google.com/search/docs/appearance/google-images | `<img>`, alt, preview image | seo (build) | 2026-12-04 |
+| g-core-web-vitals | https://developers.google.com/search/docs/appearance/core-web-vitals | field data, ranking use | seo (build); targets: react-performance | 2026-12-04 |
+| g-interstitials | https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials | allowed banners | seo (build) | 2026-12-04 |
+| g-site-names | https://developers.google.com/search/docs/appearance/site-names | `WebSite`, `alternateName` | seo (build) | 2026-12-04 |
+| g-video | https://developers.google.com/search/docs/appearance/video | watch pages, facades | seo (topics) | 2026-12-04 |
+| g-sd-intro | https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data | formats, testing | seo (structured data) | 2026-12-04 |
+| g-sd-policies | https://developers.google.com/search/docs/appearance/structured-data/sd-policies | visible content, manual actions | seo (structured data) | 2026-12-04 |
+| g-sd-js | https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript | Product markup in HTML | seo (structured data) | 2026-12-04 |
+| g-sd-gallery | https://developers.google.com/search/docs/appearance/structured-data/search-gallery | supported features, retired ones | seo (topics) | 2026-12-04 |
+| g-article | https://developers.google.com/search/docs/appearance/structured-data/article | author, dates | seo (structured data) | 2026-12-04 |
+| g-breadcrumb | https://developers.google.com/search/docs/appearance/structured-data/breadcrumb | matches visible trail | seo (structured data) | 2026-12-04 |
+| g-carousel | https://developers.google.com/search/docs/appearance/structured-data/carousel | supported content types | seo (topics) | 2026-12-04 |
+| g-carousels-beta | https://developers.google.com/search/docs/appearance/structured-data/carousels-beta | regions, types, interest form | seo (topics) | 2026-12-04 |
+| g-course | https://developers.google.com/search/docs/appearance/structured-data/course | availability | seo (topics) | 2026-12-04 |
+| g-dataset | https://developers.google.com/search/docs/appearance/structured-data/dataset | what counts as a dataset | seo (topics) | 2026-12-04 |
+| g-discussion-forum | https://developers.google.com/search/docs/appearance/structured-data/discussion-forum | user-generated content | seo (topics) | 2026-12-04 |
+| g-event | https://developers.google.com/search/docs/appearance/structured-data/event | what counts as an event | seo (topics) | 2026-12-04 |
+| g-job-posting | https://developers.google.com/search/docs/appearance/structured-data/job-posting | requirements | seo (topics) | 2026-12-04 |
+| g-local-business | https://developers.google.com/search/docs/appearance/structured-data/local-business | properties, review limits | seo (topics) | 2026-12-04 |
+| g-organization | https://developers.google.com/search/docs/appearance/structured-data/organization | properties | seo (build) | 2026-12-04 |
+| g-product-snippet | https://developers.google.com/search/docs/appearance/structured-data/product-snippet | single-product pages | seo (topics, structured data) | 2026-12-04 |
+| g-merchant-listing | https://developers.google.com/search/docs/appearance/structured-data/merchant-listing | on-site purchase | seo (topics) | 2026-12-04 |
+| g-qapage | https://developers.google.com/search/docs/appearance/structured-data/qapage | user answers only | seo (topics) | 2026-12-04 |
+| g-review-snippet | https://developers.google.com/search/docs/appearance/structured-data/review-snippet | self-serving reviews, other-site reviews, specific item | seo (structured data) | 2026-12-04 |
+| g-software-app | https://developers.google.com/search/docs/appearance/structured-data/software-app | properties | seo (topics) | 2026-12-04 |
+| g-paywalled | https://developers.google.com/search/docs/appearance/structured-data/paywalled-content | markup | seo (topics) | 2026-12-04 |
+| g-vacation-rental | https://developers.google.com/search/docs/appearance/structured-data/vacation-rental | partner-only eligibility | seo (topics) | 2026-12-04 |
+| g-vr-onboarding | https://developers.google.com/hotels/vacation-rentals/dev-guide/onboarding | listing feed, price feed, landing page, photos | seo (topics) | 2026-12-04 |
+| g-video-sd | https://developers.google.com/search/docs/appearance/structured-data/video | required properties | seo (structured data) | 2026-12-04 |
+| g-international | https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites | URLs per language, no auto-redirect, signals | seo (i18n) | 2026-12-04 |
+| g-hreflang | https://developers.google.com/search/docs/specialty/international/localized-versions | methods, reciprocity, codes, `x-default` | seo (i18n) | 2026-12-04 |
+| g-locale-adaptive | https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages | crawler location and headers | seo (i18n, build) | 2026-12-04 |
+| g-traffic-drops | https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops | drop patterns, 16 months | seo (monitoring) | 2026-12-04 |
+| g-search-console | https://developers.google.com/search/docs/monitor-debug/search-console-start | reports, cadence | seo (monitoring) | 2026-12-04 |
+| g-ga-gsc | https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console | discrepancies | seo (monitoring) | 2026-12-04 |
+| g-identify-traffic | https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic | `Referer`, `googsrc=ai-uk` | seo (monitoring) | 2026-12-04 |
+| g-site-operator | https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site | limits of `site:` | seo (audit) | 2026-12-04 |
+| g-prevent-abuse | https://developers.google.com/search/docs/monitor-debug/prevent-abuse | user-generated spam | seo (build) | 2026-12-04 |
+| g-prevent-malware | https://developers.google.com/search/docs/monitor-debug/security/prevent-malware | checklist, open redirects | seo (build) | 2026-12-04 |
+| g-social-engineering | https://developers.google.com/search/docs/monitor-debug/security/social-engineering | third-party services, embedded ads | seo (build) | 2026-12-04 |
+| g-trends | https://developers.google.com/search/docs/monitor-debug/trends-start | seasonality, research | seo (monitoring) | 2026-12-04 |
 | next16-upgrade | https://nextjs.org/docs/app/guides/upgrading/version-16 | breaking changes (`proxy.ts`, image props) | lean-code, security, react-performance, landing-standard | - |
 | llms-txt | https://llmstxt.org/ | format: `##` sections are link lists | landing-standard | 2026-10-24 |
 | content-signals | https://contentsignals.org/ | signal names | landing-standard | - |

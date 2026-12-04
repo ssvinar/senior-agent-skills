@@ -136,6 +136,23 @@ const textFiles = walk(ROOT).filter((f) => /\.(md|json|ya?ml|mjs|js|ts|txt)$/i.t
 textFiles.forEach((f) => checkText(f, terms));
 textFiles.filter((f) => f.endsWith(".md")).forEach(checkLinks);
 
+// seo rules: every bullet carries a source tag, or its lead line does; [src: id] must be a SOURCES.md id.
+function checkSourceTags() {
+  const ids = new Set([...readFileSync(join(ROOT, "SOURCES.md"), "utf8").matchAll(/^\| ([a-z0-9-]+) \|/gm)].map((m) => m[1]));
+  const TAG = /\[(src: [^\]]+|practice|hypothesis)\]/;
+  for (const file of walk(join(ROOT, "skills", "seo")).filter((f) => f.endsWith(".md"))) {
+    let lead = "";
+    readFileSync(file, "utf8").split(/\r?\n/).forEach((line, i) => {
+      for (const [, list] of line.matchAll(/\[src: ([^\]]+)\]/g)) {
+        list.split(/,\s*/).filter((id) => id !== "id" && !ids.has(id)).forEach((id) => fail(file, `line ${i + 1}: unknown source "${id}"`));
+      }
+      if (/^- /.test(line)) { if (!TAG.test(line) && !TAG.test(lead)) fail(file, `line ${i + 1}: rule without [src: id], [practice] or [hypothesis]`); }
+      else if (line.trim()) lead = line;
+    });
+  }
+}
+checkSourceTags();
+
 if (errors.length) {
   console.error(errors.join("\n"));
   console.error(`\n${errors.length} problem(s)`);

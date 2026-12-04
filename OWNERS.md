@@ -18,7 +18,7 @@ One function, one owner. Every other file may name the owner ("see `lean-code`")
 | Production readiness of a shipped app | skill `production-audit` | browser checks (`browser-qa`) |
 | UI design: direction, typography, palette, CSS tokens and class names, motion design, interaction states, polish | skill `make-interfaces-feel-better` | animation performance (`react-performance`), accessibility (`accessibility`) |
 | Accessibility: WCAG 2.2 AA, semantic HTML, ARIA | skill `accessibility` | |
-| SEO | skill `seo` | |
+| SEO: Google Search documentation, build by topic, audit, structured data, hreflang, Search Console monitoring, site moves | skill `seo` | Core Web Vitals (`react-performance`), agent layer (`landing-standard`), heading order (`accessibility`) |
 | Landing-page standard (orchestrates the owners above) | skill `landing-standard` | performance, SEO, accessibility details (their owners) |
 | Agent readiness (llms.txt, Markdown for agents, MCP discovery, WebMCP, Content-Signal) and Consent Mode v2 | skill `landing-standard` | |
 | Audit of this kit (overlaps, contradictions, source freshness) and context cost of the agent setup | skill `kit-review` | what exists and whether it works (`automation-audit-ops`) |
