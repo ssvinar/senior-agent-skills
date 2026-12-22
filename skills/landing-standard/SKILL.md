@@ -1,6 +1,6 @@
 ---
 name: landing-standard
-description: "Gold standard for a Next.js landing or business-card site - target PSI 95+, agent-readiness (llms.txt, Markdown for Agents, MCP, WebMCP, Content-Signal), Consent Mode v2; orchestrates react-performance, seo and accessibility. Use for gold-standard work or an end-to-end audit of such a site, agent-readiness, or Consent Mode v2."
+description: "Gold standard for a Next.js landing or business-card site - target PSI 95+, agent-readiness (llms.txt, Markdown for Agents, MCP, WebMCP, AI access in robots.txt), Consent Mode v2; orchestrates react-performance, seo and accessibility. Use for gold-standard work or an end-to-end audit of such a site, agent-readiness, or Consent Mode v2."
 ---
 
 # Landing standard

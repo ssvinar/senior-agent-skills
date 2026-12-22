@@ -20,7 +20,7 @@ One function, one owner. Every other file may name the owner ("see `lean-code`")
 | Accessibility: WCAG 2.2 AA, semantic HTML, ARIA | skill `accessibility` | |
 | SEO: Google Search documentation, build by topic, audit, structured data, hreflang, Search Console monitoring, site moves | skill `seo` | Core Web Vitals (`react-performance`), agent layer (`landing-standard`), heading order (`accessibility`) |
 | Landing-page standard (orchestrates the owners above) | skill `landing-standard` | performance, SEO, accessibility details (their owners) |
-| Agent readiness (llms.txt, Markdown for agents, MCP discovery, WebMCP, Content-Signal) and Consent Mode v2 | skill `landing-standard` | |
+| Agent readiness (llms.txt, Markdown for agents, MCP discovery, WebMCP, AI access in robots.txt) and Consent Mode v2 | skill `landing-standard` | |
 | Audit of this kit (overlaps, contradictions, source freshness) and context cost of the agent setup | skill `kit-review` | what exists and whether it works (`automation-audit-ops`) |
 | Automation inventory: scheduled jobs, hooks, connectors, MCP servers; live, broken, redundant | skill `automation-audit-ops` | context cost (`kit-review`) |
 | Research before writing code: reuse existing libraries and patterns | skill `search-first` | |

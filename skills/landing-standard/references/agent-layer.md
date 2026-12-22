@@ -19,12 +19,13 @@ An agent sends `Accept: text/markdown`; answer with markdown instead of HTML.
 - Multi-page site: markdown only for pages with a text source (home = `SITE_MARKDOWN`, CMS articles = their rich text converted); limit the `proxy.ts` matcher to those paths. Other pages keep HTML: the summary in place of a page is the wrong content.
 - No `_` prefix on the folder (`_folder` routing: `lean-code`).
 
-## 4. `robots.txt` with Content-Signal
+## 4. `robots.txt`: AI access
 
-`MetadataRoute.Robots` cannot emit Content-Signal: serve raw text from `app/robots.txt/route.ts` (no `robots.ts`).
-- `Content-Signal: search=yes, ai-input=yes, ai-train=no` in every User-Agent group. Robots rules control access; Content-Signal states use preferences.
-- Explicit `Allow` groups for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Applebot-Extended, CCBot. A bot with its own group reads only that group: repeat every rule in it.
-- Google does not read Content-Signal. `Google-Extended` decides Google model training and grounding in other Google AI products, not Search: `Disallow: /` if the site refuses training, otherwise `Allow` (`seo`, AI features).
+- Default: open to search, AI answers and model training, so AI knows the business. Close training only when the owner decides so for that site, and write the decision and its date in a comment.
+- `User-agent: __usage_ai-training` with `Allow: /` records the training choice (`Disallow: /` refuses) [src: bing-ai-prefs, g-gen-ai-controls].
+- Explicit `Allow` groups for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot. A bot with its own group reads only that group: repeat every rule in it.
+- One file, one answer: the signal and the training bots' groups must agree. `Google-Extended` also decides grounding in other Google AI products, so closing it costs more than training (`seo`, AI features).
+- No `Content-Signal`: Google does not read it, and it can contradict the rules. Without it `app/robots.ts` is enough.
 - `Allow: /api/mcp` and `Disallow: /api/` (form endpoints answer GET with 405; save crawl budget).
 - `Sitemap: https://DOMAIN/sitemap.xml`. No `Host` or `Crawl-delay`.
 
@@ -55,7 +56,7 @@ Scan the site at https://radar.cloudflare.com/scan (Agent Readiness score) and a
 ```bash
 curl -s https://SITE/llms.txt | head -5
 curl -s -H "Accept: text/markdown" https://SITE/ | head -5        # markdown, not HTML
-curl -s https://SITE/robots.txt | grep Content-Signal
+curl -s https://SITE/robots.txt | grep -A1 __usage_ai-training
 curl -s -X POST https://SITE/api/mcp -H 'Content-Type: application/json' \
   -H 'MCP-Protocol-Version: 2026-07-28' -H 'Mcp-Method: server/discover' \
   -d '{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}'
