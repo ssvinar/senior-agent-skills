@@ -147,7 +147,7 @@ Basis for every rule. The monthly review (`kit-review`) checks each row; `verifi
 | g-trends | https://developers.google.com/search/docs/monitor-debug/trends-start | seasonality, research | seo (monitoring) | 2026-12-04 |
 | next16-upgrade | https://nextjs.org/docs/app/guides/upgrading/version-16 | breaking changes (`proxy.ts`, image props) | lean-code, security, react-performance, landing-standard | - |
 | llms-txt | https://llmstxt.org/ | format: `##` sections are link lists | landing-standard | 2026-10-24 |
-| content-signals | https://contentsignals.org/ | signal names | landing-standard | - |
+| bing-ai-prefs | https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d | form of `__usage_ai-training` in `robots.txt` | landing-standard (robots) | 2026-12-22 |
 | mcp-spec | https://modelcontextprotocol.io/specification | current version 2026-07-28: per-request `_meta` version, `server/discover`, header validation, legacy `initialize` | landing-standard | 2026-10-24 |
 | mcp-server-card | https://github.com/modelcontextprotocol/modelcontextprotocol/issues/1960 | SEP-1960 closed as duplicate of SEP-1649 (server card, continued as SEP-2127) | landing-standard | 2026-10-24 |
 | webmcp | https://webmachinelearning.github.io/webmcp/ | draft 2026-10-20: `document.modelContext`, `registerTool(tool, { signal })` | landing-standard | 2026-10-24 |
